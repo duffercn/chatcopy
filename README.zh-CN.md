@@ -31,8 +31,10 @@
 
 1. 像平时一样登录网站。
 2. 打开一个已保存的对话。
-3. 点击页面右下角浮动的 **Copy chat**（复制本对话）按钮，或点击工具栏图标后选择 **Copy current conversation**（复制当前对话），也可以按 `Ctrl+Shift+C`（macOS 上为 `Command+Shift+C`）。
+3. 点击页面右侧浮动的 **Copy chat**（复制本对话）按钮，或点击工具栏图标后选择 **Copy current conversation**（复制当前对话），也可以按 `Ctrl+Shift+C`（macOS 上为 `Command+Shift+C`）。
 4. 粘贴到你需要的任何地方。
+
+如果想把对话保存成 Markdown 文件，点击 **Copy chat** 旁边的下载图标，或在工具栏弹窗中选择 **Download as Markdown**（下载为 Markdown）。文件以对话标题命名，开头注明标题、网站、导出时间和原对话链接。下载也可以在 `chrome://extensions/shortcuts` 中自行设置快捷键。
 
 ## 为什么不直接用全选复制？
 

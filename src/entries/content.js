@@ -1,12 +1,19 @@
-import { COPY_MESSAGE, WRITE_CLIPBOARD_MESSAGE, copyCurrentConversation } from "../core/copy.js";
+import { COPY_MESSAGE, DOWNLOAD_MESSAGE, WRITE_CLIPBOARD_MESSAGE, copyCurrentConversation, downloadCurrentConversation } from "../core/copy.js";
 import { CopyError, ErrorCode } from "../core/errors.js";
 import { adapterForUrl } from "../platforms/registry.js";
 
 import { positionButton } from "../core/placement.js";
 
-const VERSION = "0.7.1";
+const VERSION = "0.8.0";
+const BAR_ID = "cgca-chatcopy-bar";
 const BUTTON_ID = "cgca-copy-current-conversation";
-const DEFAULT_LABEL = "Copy chat";
+const DOWNLOAD_ID = "cgca-download-current-conversation";
+
+// Copy and download are peers: same shape, each reports its own state.
+const ACTIONS = {
+  [BUTTON_ID]: { label: "Copy chat", title: "Copy the current conversation", kind: "copy" },
+  [DOWNLOAD_ID]: { label: "Download .md", title: "Download the current conversation as Markdown", kind: "download" }
+};
 
 if (window.__chatCopyAllLoaded !== VERSION) {
   window.__chatCopyAllLoaded = VERSION;
@@ -16,8 +23,8 @@ if (window.__chatCopyAllLoaded !== VERSION) {
     if (placementFrame) return;
     placementFrame = requestAnimationFrame(() => {
       placementFrame = 0;
-      const button = document.getElementById(BUTTON_ID);
-      if (button) positionButton(button);
+      const bar = document.getElementById(BAR_ID);
+      if (bar) positionButton(bar);
     });
   }
   const resizeObserver = new ResizeObserver(schedulePlacement);
@@ -25,21 +32,51 @@ if (window.__chatCopyAllLoaded !== VERSION) {
   window.addEventListener("resize", schedulePlacement);
   window.addEventListener("scroll", schedulePlacement, true);
 
-  function setButtonState(label, state = "", resetAfter = 1800) {
-    const button = document.getElementById(BUTTON_ID);
+  const resetTimers = {};
+  function setButtonState(id, label, state = "", resetAfter = 1800) {
+    const button = document.getElementById(id);
     if (!button) return;
+    window.clearTimeout(resetTimers[id]);
     button.textContent = label;
     button.dataset.state = state;
+    document.getElementById(BAR_ID)?.toggleAttribute("data-busy", state === "busy");
     schedulePlacement();
-    if (resetAfter) window.setTimeout(() => {
-      button.textContent = DEFAULT_LABEL;
+    if (resetAfter) resetTimers[id] = window.setTimeout(() => {
+      button.textContent = ACTIONS[id].label;
       button.dataset.state = "";
       schedulePlacement();
     }, resetAfter);
   }
 
+  function isBusy() {
+    return document.getElementById(BAR_ID)?.hasAttribute("data-busy");
+  }
+
+  function showResult(id, result, okLabel) {
+    const button = document.getElementById(id);
+    if (button) {
+      button.dataset.errorCode = result.ok ? "" : result.code || "unknown";
+      button.title = result.ok ? ACTIONS[id].title : `${result.code || "error"}: ${result.error}`;
+    }
+    if (!result.ok) console.warn("ChatCopy:", result.code, result.error);
+    setButtonState(id, result.ok ? okLabel : `Failed: ${result.code || "error"}`, result.ok ? "ok" : "error", result.ok ? 1800 : 5000);
+  }
+
+  async function runDownload() {
+    setButtonState(DOWNLOAD_ID, "Loading...", "busy", 0);
+    const result = await downloadCurrentConversation({
+      adapter: adapterForUrl(location.href),
+      url: location.href,
+      fetch: window.fetch.bind(window),
+      storage: window.localStorage,
+      document
+    });
+    showResult(DOWNLOAD_ID, result, "Downloaded");
+    return result;
+  }
+
   async function runCopy() {
-    setButtonState("Loading...", "busy", 0);
+    setButtonState(BUTTON_ID, "Loading...", "busy", 0);
     const result = await copyCurrentConversation({
       adapter: adapterForUrl(location.href),
       url: location.href,
@@ -52,35 +89,47 @@ if (window.__chatCopyAllLoaded !== VERSION) {
         if (!response?.ok) throw new CopyError(ErrorCode.CLIPBOARD_FAILED, response?.error || "Could not write to the clipboard.");
       }
     });
-    const button = document.getElementById(BUTTON_ID);
-    if (button) {
-      button.dataset.errorCode = result.ok ? "" : result.code || "unknown";
-      button.title = result.ok ? "Copy the current conversation" : `${result.code || "error"}: ${result.error}`;
-    }
-    if (!result.ok) console.warn("ChatCopy:", result.code, result.error);
-    setButtonState(result.ok ? result.action === "download" ? "Export requested" : "Copied" : `Failed: ${result.code || "error"}`, result.ok ? "ok" : "error", result.ok ? 1800 : 5000);
+    showResult(BUTTON_ID, result, result.action === "download" ? "Export requested" : "Copied");
     return result;
   }
 
-  function addButton() {
-    if (document.getElementById(BUTTON_ID) || !adapterForUrl(location.href)) return;
+  function makeButton(id, run) {
+    const { label, title, kind } = ACTIONS[id];
     const button = document.createElement("button");
-    button.id = BUTTON_ID;
+    button.id = id;
     button.dataset.version = VERSION;
-    button.className = "cgca-copy-button";
+    button.dataset.action = kind;
+    button.className = "cgca-action";
     button.type = "button";
-    button.textContent = DEFAULT_LABEL;
-    button.title = "Copy the current conversation";
-    button.addEventListener("click", () => runCopy());
-    document.documentElement.appendChild(button);
-    resizeObserver.observe(button);
+    button.textContent = label;
+    button.title = title;
+    button.addEventListener("click", () => { if (!isBusy()) run(); });
+    return button;
+  }
+
+  function addButton() {
+    if (document.getElementById(BAR_ID) || !adapterForUrl(location.href)) return;
+    // A 0.7.x script left behind by an extension update owns a bare button.
+    document.getElementById(BUTTON_ID)?.remove();
+    const bar = document.createElement("div");
+    bar.id = BAR_ID;
+    bar.className = "cgca-bar";
+    bar.dataset.version = VERSION;
+    bar.append(makeButton(BUTTON_ID, runCopy));
+    if (adapterForUrl(location.href)?.extractConversation) bar.append(makeButton(DOWNLOAD_ID, runDownload));
+    document.documentElement.appendChild(bar);
+    resizeObserver.observe(bar);
     schedulePlacement();
   }
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type === DOWNLOAD_MESSAGE) {
+      runDownload().then(sendResponse);
+      return true;
+    }
     if (message?.type !== COPY_MESSAGE) return false;
     if (message.nativeGestureHint && adapterForUrl(location.href)?.id === "kimi") {
-      setButtonState("Click to copy", "", 5000);
+      setButtonState(BUTTON_ID, "Click to copy", "", 5000);
       document.getElementById(BUTTON_ID)?.setAttribute("title", "Click this button to use Kimi's native clipboard copy.");
       sendResponse({ ok: false, code: ErrorCode.CLIPBOARD_FAILED, error: "Kimi's native clipboard copy requires a page click. Click Copy chat." });
       return false;

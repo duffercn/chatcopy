@@ -31,8 +31,10 @@ English | [简体中文](README.zh-CN.md)
 
 1. Sign in to the site as usual.
 2. Open a saved conversation.
-3. Click the floating **Copy chat** button at the bottom right of the page, or click the toolbar icon and choose **Copy current conversation**, or press `Ctrl+Shift+C` (`Command+Shift+C` on macOS).
+3. Click the floating **Copy chat** button on the right edge of the page, or click the toolbar icon and choose **Copy current conversation**, or press `Ctrl+Shift+C` (`Command+Shift+C` on macOS).
 4. Paste wherever you need the transcript.
+
+To save the conversation as a Markdown file instead, click the download icon next to **Copy chat**, or choose **Download as Markdown** in the toolbar popup. The file is named after the conversation and starts with its title, site, export time and link. A keyboard shortcut for downloading can be set at `chrome://extensions/shortcuts`.
 
 ## Why not just select all?
 

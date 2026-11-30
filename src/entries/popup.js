@@ -1,4 +1,4 @@
-import { COPY_MESSAGE } from "../core/copy.js";
+import { COPY_MESSAGE, DOWNLOAD_MESSAGE } from "../core/copy.js";
 import { adapterForUrl, isSupportedUrl } from "../platforms/registry.js";
 
 async function sendCopyMessage() {
@@ -26,4 +26,28 @@ async function sendCopyMessage() {
   }
 }
 
+async function sendDownloadMessage() {
+  const status = document.getElementById("status");
+  status.textContent = "Preparing download...";
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id) return void (status.textContent = "No active tab found.");
+  if (!isSupportedUrl(tab.url || "")) return void (status.textContent = "Open a saved conversation on a supported AI chat site first.");
+  const message = { type: DOWNLOAD_MESSAGE };
+  try {
+    let response;
+    try {
+      response = await chrome.tabs.sendMessage(tab.id, message);
+    } catch (_error) {
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+      response = await chrome.tabs.sendMessage(tab.id, message);
+    }
+    status.textContent = response?.ok
+      ? `Downloaded ${response.filename}`
+      : response?.error || "Could not download this conversation.";
+  } catch (error) {
+    status.textContent = error?.message || "Could not download this conversation.";
+  }
+}
+
 document.getElementById("copy").addEventListener("click", () => sendCopyMessage());
+document.getElementById("download").addEventListener("click", () => sendDownloadMessage());

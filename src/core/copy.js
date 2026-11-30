@@ -1,8 +1,9 @@
 import { CopyError, ErrorCode, toErrorResult } from "./errors.js";
-import { formatConversation } from "./format.js";
+import { formatConversation, formatMarkdownDocument, markdownFilename } from "./format.js";
 
 export const COPY_MESSAGE = "COPY_CURRENT_CONVERSATION_V3";
 export const WRITE_CLIPBOARD_MESSAGE = "WRITE_CHAT_COPY_CLIPBOARD_V3";
+export const DOWNLOAD_MESSAGE = "DOWNLOAD_CURRENT_CONVERSATION_V1";
 
 async function waitForNativeFocus(documentRef) {
   if (!documentRef?.hasFocus || documentRef.hasFocus()) return;
@@ -41,6 +42,50 @@ export async function writeClipboard(text, documentRef = document, navigatorRef 
   const copied = documentRef.execCommand("copy");
   textarea.remove();
   if (!copied) throw new CopyError(ErrorCode.CLIPBOARD_FAILED, "Could not write to the clipboard.");
+}
+
+/** Save text as a file through a page-local blob link; needs no `downloads` permission. */
+export function saveTextFile(text, filename, documentRef = document) {
+  const view = documentRef.defaultView;
+  const href = view.URL.createObjectURL(new view.Blob([text], { type: "text/markdown;charset=utf-8" }));
+  const link = documentRef.createElement("a");
+  link.href = href;
+  link.download = filename;
+  link.style.display = "none";
+  documentRef.documentElement.appendChild(link);
+  link.click();
+  link.remove();
+  view.setTimeout(() => view.URL.revokeObjectURL(href), 60_000);
+}
+
+export async function downloadCurrentConversation({ adapter, url, fetch, storage, document, saveFile = saveTextFile, now = () => new Date() }) {
+  try {
+    if (!adapter) throw new CopyError(ErrorCode.UNSUPPORTED_PLATFORM, "This site is not supported.");
+    if (!adapter.extractConversation) throw new CopyError(ErrorCode.UNSUPPORTED_PLATFORM, "Download is not available on this site.");
+    const conversation = await adapter.extractConversation({ url, fetch, storage, document });
+    if (!conversation.messages?.length) {
+      throw new CopyError(ErrorCode.EMPTY_CONVERSATION, "No conversation messages were returned.");
+    }
+    const exportedAt = now();
+    const text = formatMarkdownDocument(conversation, { url, exportedAt });
+    const filename = markdownFilename(conversation, exportedAt);
+    try {
+      await saveFile(text, filename, document);
+    } catch (error) {
+      throw new CopyError(ErrorCode.DOWNLOAD_FAILED, "Could not save the Markdown file.", error);
+    }
+    return {
+      ok: true,
+      action: "download",
+      platform: conversation.platform,
+      messages: conversation.messages.length,
+      characters: text.length,
+      filename,
+      source: "api"
+    };
+  } catch (error) {
+    return toErrorResult(error);
+  }
 }
 
 export async function copyCurrentConversation({ adapter, url, fetch, storage, document, navigator, writeText }) {

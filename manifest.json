@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ChatCopy — Copy AI Conversations",
   "description": "Copy the current conversation from supported AI chat sites.",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "permissions": [
     "activeTab",
     "clipboardWrite",
@@ -66,6 +66,9 @@
         "mac": "Command+Shift+C"
       },
       "description": "Copy the current conversation"
+    },
+    "download-current-conversation": {
+      "description": "Download the current conversation as Markdown"
     }
   }
 }

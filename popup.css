@@ -23,6 +23,10 @@ button:hover {
   background: #0b1220;
 }
 
+button + button {
+  margin-top: 8px;
+}
+
 p {
   min-height: 18px;
   margin: 10px 0 0;

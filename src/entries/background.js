@@ -1,11 +1,13 @@
-import { COPY_MESSAGE, WRITE_CLIPBOARD_MESSAGE } from "../core/copy.js";
+import { COPY_MESSAGE, DOWNLOAD_MESSAGE, WRITE_CLIPBOARD_MESSAGE } from "../core/copy.js";
 import { adapterForUrl, isSupportedUrl } from "../platforms/registry.js";
 
 chrome.commands.onCommand.addListener(async (command) => {
-  if (command !== "copy-current-conversation") return;
+  if (command !== "copy-current-conversation" && command !== "download-current-conversation") return;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !isSupportedUrl(tab.url || "")) return;
-  const message = { type: COPY_MESSAGE, ...(adapterForUrl(tab.url || "")?.id === "kimi" ? { nativeGestureHint: true } : {}) };
+  const message = command === "download-current-conversation"
+    ? { type: DOWNLOAD_MESSAGE }
+    : { type: COPY_MESSAGE, ...(adapterForUrl(tab.url || "")?.id === "kimi" ? { nativeGestureHint: true } : {}) };
   chrome.tabs.sendMessage(tab.id, message).catch(() => {
     chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] }).then(() => {
       chrome.tabs.sendMessage(tab.id, message);

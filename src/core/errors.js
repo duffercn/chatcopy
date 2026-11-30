@@ -6,7 +6,8 @@ export const ErrorCode = Object.freeze({
   PERMISSION_DENIED: "permission_denied",
   INVALID_RESPONSE: "invalid_response",
   EMPTY_CONVERSATION: "empty_conversation",
-  CLIPBOARD_FAILED: "clipboard_failed"
+  CLIPBOARD_FAILED: "clipboard_failed",
+  DOWNLOAD_FAILED: "download_failed"
 });
 
 export class CopyError extends Error {

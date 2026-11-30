@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "複製支援的 AI 聊天網站上的目前對話。"
+  },
+  "actionCopy": {
+    "message": "複製目前對話"
+  },
+  "actionDownload": {
+    "message": "下載為 Markdown"
+  },
+  "commandDownload": {
+    "message": "將目前對話下載為 Markdown"
+  },
+  "buttonCopy": {
+    "message": "複製對話"
+  },
+  "buttonDownload": {
+    "message": "下載 .md"
+  },
+  "stateLoading": {
+    "message": "正在讀取…"
+  },
+  "stateCopied": {
+    "message": "已複製"
+  },
+  "stateDownloaded": {
+    "message": "已下載"
+  },
+  "stateExportRequested": {
+    "message": "已要求匯出"
+  },
+  "stateClickToCopy": {
+    "message": "點擊複製"
+  },
+  "stateFailed": {
+    "message": "失敗：$CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "正在複製…"
+  },
+  "statusPreparingDownload": {
+    "message": "正在準備下載…"
+  },
+  "statusNoTab": {
+    "message": "找不到目前的分頁。"
+  },
+  "statusUnsupported": {
+    "message": "請先在支援的 AI 聊天網站上開啟一個已儲存的對話。"
+  },
+  "statusCopied": {
+    "message": "已從 $PLATFORM$ 複製 $MESSAGES$ 則訊息，共 $CHARS$ 個字元。",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "已下載 $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "無法複製此對話。"
+  },
+  "statusDownloadFailed": {
+    "message": "無法下載此對話。"
+  }
+}

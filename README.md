@@ -36,6 +36,8 @@ English | [简体中文](README.zh-CN.md)
 
 To save the conversation as a Markdown file instead, click the download icon next to **Copy chat**, or choose **Download as Markdown** in the toolbar popup. The file is named after the conversation and starts with its title, site, export time and link. A keyboard shortcut for downloading can be set at `chrome://extensions/shortcuts`.
 
+Buttons and messages follow your browser language: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français and Deutsch.
+
 ## Why not just select all?
 
 Long conversations only load the messages near the screen, so select-all misses most of the chat — in our tests on long ChatGPT and Claude chats it captured under 10% of the text. What it does capture loses who said what, and arrives without code blocks or tables.

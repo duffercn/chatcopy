@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "Copia la conversación actual de los sitios de chat con IA compatibles."
+  },
+  "actionCopy": {
+    "message": "Copiar la conversación actual"
+  },
+  "actionDownload": {
+    "message": "Descargar como Markdown"
+  },
+  "commandDownload": {
+    "message": "Descargar la conversación actual como Markdown"
+  },
+  "buttonCopy": {
+    "message": "Copiar chat"
+  },
+  "buttonDownload": {
+    "message": "Descargar .md"
+  },
+  "stateLoading": {
+    "message": "Cargando…"
+  },
+  "stateCopied": {
+    "message": "Copiado"
+  },
+  "stateDownloaded": {
+    "message": "Descargado"
+  },
+  "stateExportRequested": {
+    "message": "Exportación solicitada"
+  },
+  "stateClickToCopy": {
+    "message": "Haz clic para copiar"
+  },
+  "stateFailed": {
+    "message": "Error: $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "Copiando…"
+  },
+  "statusPreparingDownload": {
+    "message": "Preparando la descarga…"
+  },
+  "statusNoTab": {
+    "message": "No se encontró ninguna pestaña activa."
+  },
+  "statusUnsupported": {
+    "message": "Primero abre una conversación guardada en un sitio de chat con IA compatible."
+  },
+  "statusCopied": {
+    "message": "Se copiaron $MESSAGES$ mensajes y $CHARS$ caracteres de $PLATFORM$.",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "Descargado: $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "No se pudo copiar esta conversación."
+  },
+  "statusDownloadFailed": {
+    "message": "No se pudo descargar esta conversación."
+  }
+}

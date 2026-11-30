@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "Kopiert die aktuelle Unterhaltung von unterstützten KI-Chat-Websites."
+  },
+  "actionCopy": {
+    "message": "Aktuelle Unterhaltung kopieren"
+  },
+  "actionDownload": {
+    "message": "Als Markdown herunterladen"
+  },
+  "commandDownload": {
+    "message": "Aktuelle Unterhaltung als Markdown herunterladen"
+  },
+  "buttonCopy": {
+    "message": "Chat kopieren"
+  },
+  "buttonDownload": {
+    "message": ".md herunterladen"
+  },
+  "stateLoading": {
+    "message": "Wird geladen…"
+  },
+  "stateCopied": {
+    "message": "Kopiert"
+  },
+  "stateDownloaded": {
+    "message": "Heruntergeladen"
+  },
+  "stateExportRequested": {
+    "message": "Export angefordert"
+  },
+  "stateClickToCopy": {
+    "message": "Zum Kopieren klicken"
+  },
+  "stateFailed": {
+    "message": "Fehlgeschlagen: $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "Wird kopiert…"
+  },
+  "statusPreparingDownload": {
+    "message": "Download wird vorbereitet…"
+  },
+  "statusNoTab": {
+    "message": "Kein aktiver Tab gefunden."
+  },
+  "statusUnsupported": {
+    "message": "Öffne zuerst eine gespeicherte Unterhaltung auf einer unterstützten KI-Chat-Website."
+  },
+  "statusCopied": {
+    "message": "$MESSAGES$ Nachrichten und $CHARS$ Zeichen aus $PLATFORM$ kopiert.",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "Heruntergeladen: $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "Diese Unterhaltung konnte nicht kopiert werden."
+  },
+  "statusDownloadFailed": {
+    "message": "Diese Unterhaltung konnte nicht heruntergeladen werden."
+  }
+}

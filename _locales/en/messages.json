@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "Copy the current conversation from supported AI chat sites."
+  },
+  "actionCopy": {
+    "message": "Copy current conversation"
+  },
+  "actionDownload": {
+    "message": "Download as Markdown"
+  },
+  "commandDownload": {
+    "message": "Download the current conversation as Markdown"
+  },
+  "buttonCopy": {
+    "message": "Copy chat"
+  },
+  "buttonDownload": {
+    "message": "Download .md"
+  },
+  "stateLoading": {
+    "message": "Loading..."
+  },
+  "stateCopied": {
+    "message": "Copied"
+  },
+  "stateDownloaded": {
+    "message": "Downloaded"
+  },
+  "stateExportRequested": {
+    "message": "Export requested"
+  },
+  "stateClickToCopy": {
+    "message": "Click to copy"
+  },
+  "stateFailed": {
+    "message": "Failed: $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "Copying..."
+  },
+  "statusPreparingDownload": {
+    "message": "Preparing download..."
+  },
+  "statusNoTab": {
+    "message": "No active tab found."
+  },
+  "statusUnsupported": {
+    "message": "Open a saved conversation on a supported AI chat site first."
+  },
+  "statusCopied": {
+    "message": "Copied $MESSAGES$ messages and $CHARS$ characters from $PLATFORM$.",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "Downloaded $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "Could not copy this conversation."
+  },
+  "statusDownloadFailed": {
+    "message": "Could not download this conversation."
+  }
+}

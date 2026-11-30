@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "复制受支持的 AI 聊天网站上的当前对话。"
+  },
+  "actionCopy": {
+    "message": "复制当前对话"
+  },
+  "actionDownload": {
+    "message": "下载为 Markdown"
+  },
+  "commandDownload": {
+    "message": "将当前对话下载为 Markdown"
+  },
+  "buttonCopy": {
+    "message": "复制对话"
+  },
+  "buttonDownload": {
+    "message": "下载 .md"
+  },
+  "stateLoading": {
+    "message": "正在读取…"
+  },
+  "stateCopied": {
+    "message": "已复制"
+  },
+  "stateDownloaded": {
+    "message": "已下载"
+  },
+  "stateExportRequested": {
+    "message": "已请求导出"
+  },
+  "stateClickToCopy": {
+    "message": "点击复制"
+  },
+  "stateFailed": {
+    "message": "失败：$CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "正在复制…"
+  },
+  "statusPreparingDownload": {
+    "message": "正在准备下载…"
+  },
+  "statusNoTab": {
+    "message": "未找到当前标签页。"
+  },
+  "statusUnsupported": {
+    "message": "请先在受支持的 AI 聊天网站上打开一个已保存的对话。"
+  },
+  "statusCopied": {
+    "message": "已从 $PLATFORM$ 复制 $MESSAGES$ 条消息，共 $CHARS$ 个字符。",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "已下载 $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "无法复制此对话。"
+  },
+  "statusDownloadFailed": {
+    "message": "无法下载此对话。"
+  }
+}

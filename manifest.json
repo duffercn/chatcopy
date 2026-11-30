@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ChatCopy — Copy AI Conversations",
-  "description": "Copy the current conversation from supported AI chat sites.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "version": "0.8.0",
   "permissions": [
     "activeTab",
@@ -20,7 +21,7 @@
     "https://www.doubao.com/*"
   ],
   "action": {
-    "default_title": "Copy current conversation",
+    "default_title": "__MSG_actionCopy__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -65,10 +66,10 @@
         "default": "Ctrl+Shift+C",
         "mac": "Command+Shift+C"
       },
-      "description": "Copy the current conversation"
+      "description": "__MSG_actionCopy__"
     },
     "download-current-conversation": {
-      "description": "Download the current conversation as Markdown"
+      "description": "__MSG_commandDownload__"
     }
   }
 }

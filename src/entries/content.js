@@ -3,6 +3,7 @@ import { CopyError, ErrorCode } from "../core/errors.js";
 import { adapterForUrl } from "../platforms/registry.js";
 
 import { positionButton } from "../core/placement.js";
+import { t } from "../core/i18n.js";
 
 const VERSION = "0.8.0";
 const BAR_ID = "cgca-chatcopy-bar";
@@ -11,8 +12,8 @@ const DOWNLOAD_ID = "cgca-download-current-conversation";
 
 // Copy and download are peers: same shape, each reports its own state.
 const ACTIONS = {
-  [BUTTON_ID]: { label: "Copy chat", title: "Copy the current conversation", kind: "copy" },
-  [DOWNLOAD_ID]: { label: "Download .md", title: "Download the current conversation as Markdown", kind: "download" }
+  [BUTTON_ID]: { label: t("buttonCopy"), title: t("actionCopy"), kind: "copy" },
+  [DOWNLOAD_ID]: { label: t("buttonDownload"), title: t("commandDownload"), kind: "download" }
 };
 
 if (window.__chatCopyAllLoaded !== VERSION) {
@@ -59,11 +60,11 @@ if (window.__chatCopyAllLoaded !== VERSION) {
       button.title = result.ok ? ACTIONS[id].title : `${result.code || "error"}: ${result.error}`;
     }
     if (!result.ok) console.warn("ChatCopy:", result.code, result.error);
-    setButtonState(id, result.ok ? okLabel : `Failed: ${result.code || "error"}`, result.ok ? "ok" : "error", result.ok ? 1800 : 5000);
+    setButtonState(id, result.ok ? okLabel : t("stateFailed", result.code || "error"), result.ok ? "ok" : "error", result.ok ? 1800 : 5000);
   }
 
   async function runDownload() {
-    setButtonState(DOWNLOAD_ID, "Loading...", "busy", 0);
+    setButtonState(DOWNLOAD_ID, t("stateLoading"), "busy", 0);
     const result = await downloadCurrentConversation({
       adapter: adapterForUrl(location.href),
       url: location.href,
@@ -71,12 +72,12 @@ if (window.__chatCopyAllLoaded !== VERSION) {
       storage: window.localStorage,
       document
     });
-    showResult(DOWNLOAD_ID, result, "Downloaded");
+    showResult(DOWNLOAD_ID, result, t("stateDownloaded"));
     return result;
   }
 
   async function runCopy() {
-    setButtonState(BUTTON_ID, "Loading...", "busy", 0);
+    setButtonState(BUTTON_ID, t("stateLoading"), "busy", 0);
     const result = await copyCurrentConversation({
       adapter: adapterForUrl(location.href),
       url: location.href,
@@ -89,7 +90,7 @@ if (window.__chatCopyAllLoaded !== VERSION) {
         if (!response?.ok) throw new CopyError(ErrorCode.CLIPBOARD_FAILED, response?.error || "Could not write to the clipboard.");
       }
     });
-    showResult(BUTTON_ID, result, result.action === "download" ? "Export requested" : "Copied");
+    showResult(BUTTON_ID, result, result.action === "download" ? t("stateExportRequested") : t("stateCopied"));
     return result;
   }
 
@@ -129,7 +130,7 @@ if (window.__chatCopyAllLoaded !== VERSION) {
     }
     if (message?.type !== COPY_MESSAGE) return false;
     if (message.nativeGestureHint && adapterForUrl(location.href)?.id === "kimi") {
-      setButtonState(BUTTON_ID, "Click to copy", "", 5000);
+      setButtonState(BUTTON_ID, t("stateClickToCopy"), "", 5000);
       document.getElementById(BUTTON_ID)?.setAttribute("title", "Click this button to use Kimi's native clipboard copy.");
       sendResponse({ ok: false, code: ErrorCode.CLIPBOARD_FAILED, error: "Kimi's native clipboard copy requires a page click. Click Copy chat." });
       return false;

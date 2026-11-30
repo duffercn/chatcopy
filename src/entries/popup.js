@@ -1,12 +1,16 @@
 import { COPY_MESSAGE, DOWNLOAD_MESSAGE } from "../core/copy.js";
 import { adapterForUrl, isSupportedUrl } from "../platforms/registry.js";
+import { t } from "../core/i18n.js";
+
+document.documentElement.lang = chrome.i18n.getUILanguage();
+for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n);
 
 async function sendCopyMessage() {
   const status = document.getElementById("status");
-  status.textContent = "Copying...";
+  status.textContent = t("statusCopying");
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id) return void (status.textContent = "No active tab found.");
-  if (!isSupportedUrl(tab.url || "")) return void (status.textContent = "Open a saved conversation on a supported AI chat site first.");
+  if (!tab?.id) return void (status.textContent = t("statusNoTab"));
+  if (!isSupportedUrl(tab.url || "")) return void (status.textContent = t("statusUnsupported"));
   try {
     const native = Boolean(adapterForUrl(tab.url || "")?.copyNative);
     const message = { type: COPY_MESSAGE, ...(native ? { handoff: true } : {}) };
@@ -19,19 +23,19 @@ async function sendCopyMessage() {
     }
     if (native && response?.accepted) return window.close();
     status.textContent = response?.ok
-      ? response.source === "native" ? response.message : `Copied ${response.messages.toLocaleString()} messages and ${response.characters.toLocaleString()} characters from ${response.platform}.`
-      : response?.error || "Could not copy this conversation.";
+      ? response.source === "native" ? response.message : t("statusCopied", [response.messages.toLocaleString(), response.characters.toLocaleString(), response.platform])
+      : response?.error || t("statusCopyFailed");
   } catch (error) {
-    status.textContent = error?.message || "Could not copy this conversation.";
+    status.textContent = error?.message || t("statusCopyFailed");
   }
 }
 
 async function sendDownloadMessage() {
   const status = document.getElementById("status");
-  status.textContent = "Preparing download...";
+  status.textContent = t("statusPreparingDownload");
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id) return void (status.textContent = "No active tab found.");
-  if (!isSupportedUrl(tab.url || "")) return void (status.textContent = "Open a saved conversation on a supported AI chat site first.");
+  if (!tab?.id) return void (status.textContent = t("statusNoTab"));
+  if (!isSupportedUrl(tab.url || "")) return void (status.textContent = t("statusUnsupported"));
   const message = { type: DOWNLOAD_MESSAGE };
   try {
     let response;
@@ -42,10 +46,10 @@ async function sendDownloadMessage() {
       response = await chrome.tabs.sendMessage(tab.id, message);
     }
     status.textContent = response?.ok
-      ? `Downloaded ${response.filename}`
-      : response?.error || "Could not download this conversation.";
+      ? t("statusDownloaded", response.filename)
+      : response?.error || t("statusDownloadFailed");
   } catch (error) {
-    status.textContent = error?.message || "Could not download this conversation.";
+    status.textContent = error?.message || t("statusDownloadFailed");
   }
 }
 

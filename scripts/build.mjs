@@ -23,3 +23,4 @@ for (const name of ["manifest.json", "content.css", "popup.css", "popup.html", "
   await cp(new URL(name, root), new URL(name, dist));
 }
 await cp(new URL("icons", root), new URL("icons", dist), { recursive: true });
+await cp(new URL("_locales", root), new URL("_locales", dist), { recursive: true });

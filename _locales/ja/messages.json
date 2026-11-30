@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "対応する AI チャットサイトで現在の会話をコピーします。"
+  },
+  "actionCopy": {
+    "message": "現在の会話をコピー"
+  },
+  "actionDownload": {
+    "message": "Markdown でダウンロード"
+  },
+  "commandDownload": {
+    "message": "現在の会話を Markdown でダウンロード"
+  },
+  "buttonCopy": {
+    "message": "会話をコピー"
+  },
+  "buttonDownload": {
+    "message": ".md をダウンロード"
+  },
+  "stateLoading": {
+    "message": "読み込み中…"
+  },
+  "stateCopied": {
+    "message": "コピーしました"
+  },
+  "stateDownloaded": {
+    "message": "ダウンロードしました"
+  },
+  "stateExportRequested": {
+    "message": "エクスポートを要求しました"
+  },
+  "stateClickToCopy": {
+    "message": "クリックしてコピー"
+  },
+  "stateFailed": {
+    "message": "失敗：$CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "コピー中…"
+  },
+  "statusPreparingDownload": {
+    "message": "ダウンロードを準備中…"
+  },
+  "statusNoTab": {
+    "message": "アクティブなタブが見つかりません。"
+  },
+  "statusUnsupported": {
+    "message": "まず対応する AI チャットサイトで保存済みの会話を開いてください。"
+  },
+  "statusCopied": {
+    "message": "$PLATFORM$ から $MESSAGES$ 件のメッセージ（$CHARS$ 文字）をコピーしました。",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "$FILE$ をダウンロードしました",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "この会話をコピーできませんでした。"
+  },
+  "statusDownloadFailed": {
+    "message": "この会話をダウンロードできませんでした。"
+  }
+}

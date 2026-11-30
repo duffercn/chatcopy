@@ -1,0 +1,83 @@
+{
+  "extDescription": {
+    "message": "Copiez la conversation en cours depuis les sites de chat IA pris en charge."
+  },
+  "actionCopy": {
+    "message": "Copier la conversation en cours"
+  },
+  "actionDownload": {
+    "message": "Télécharger en Markdown"
+  },
+  "commandDownload": {
+    "message": "Télécharger la conversation en cours en Markdown"
+  },
+  "buttonCopy": {
+    "message": "Copier le chat"
+  },
+  "buttonDownload": {
+    "message": "Télécharger .md"
+  },
+  "stateLoading": {
+    "message": "Chargement…"
+  },
+  "stateCopied": {
+    "message": "Copié"
+  },
+  "stateDownloaded": {
+    "message": "Téléchargé"
+  },
+  "stateExportRequested": {
+    "message": "Exportation demandée"
+  },
+  "stateClickToCopy": {
+    "message": "Cliquez pour copier"
+  },
+  "stateFailed": {
+    "message": "Échec : $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopying": {
+    "message": "Copie en cours…"
+  },
+  "statusPreparingDownload": {
+    "message": "Préparation du téléchargement…"
+  },
+  "statusNoTab": {
+    "message": "Aucun onglet actif trouvé."
+  },
+  "statusUnsupported": {
+    "message": "Ouvrez d’abord une conversation enregistrée sur un site de chat IA pris en charge."
+  },
+  "statusCopied": {
+    "message": "$MESSAGES$ messages et $CHARS$ caractères copiés depuis $PLATFORM$.",
+    "placeholders": {
+      "messages": {
+        "content": "$1"
+      },
+      "chars": {
+        "content": "$2"
+      },
+      "platform": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusDownloaded": {
+    "message": "Téléchargé : $FILE$",
+    "placeholders": {
+      "file": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCopyFailed": {
+    "message": "Impossible de copier cette conversation."
+  },
+  "statusDownloadFailed": {
+    "message": "Impossible de télécharger cette conversation."
+  }
+}

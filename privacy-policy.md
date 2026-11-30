@@ -1,5 +1,5 @@
 # ChatCopy Privacy Policy
-Updated: November 27, 2026
+Updated: December 1, 2026
 
 ChatCopy helps you copy the current saved conversation from supported AI chat websites so you can paste it elsewhere.
 
@@ -18,6 +18,9 @@ The extension does not maintain a conversation archive, persist authentication m
 
 ### Limited use
 ChatCopy uses the user data it handles only to provide its described conversation-copy functionality. Its use of user data complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. It does not sell user data, use it for unrelated purposes, or use it to determine creditworthiness.
+
+### Source code
+ChatCopy is open source. You can review exactly what it does at https://github.com/duffercn/chatcopy.
 
 ### Contact
 For privacy or support questions, contact jeffli.dev@gmail.com.

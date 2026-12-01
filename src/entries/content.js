@@ -41,12 +41,30 @@ if (window.__chatCopyAllLoaded !== VERSION) {
     button.textContent = label;
     button.dataset.state = state;
     document.getElementById(BAR_ID)?.toggleAttribute("data-busy", state === "busy");
+    syncOpen();
     schedulePlacement();
     if (resetAfter) resetTimers[id] = window.setTimeout(() => {
       button.textContent = ACTIONS[id].label;
       button.dataset.state = "";
+      syncOpen();
       schedulePlacement();
     }, resetAfter);
+  }
+
+  // Keep Download unfolded while it reports a result (e.g. from the popup).
+  function syncOpen() {
+    const download = document.getElementById(DOWNLOAD_ID);
+    document.getElementById(BAR_ID)?.toggleAttribute("data-open", Boolean(download?.dataset.state));
+  }
+
+  // Measure the unfolded card once so placement never shifts it on hover.
+  function measureFullHeight(bar) {
+    bar.toggleAttribute("data-measure", true);
+    bar.toggleAttribute("data-open", true);
+    bar.dataset.fullHeight = String(bar.offsetHeight);
+    bar.removeAttribute("data-open");
+    bar.offsetHeight;
+    bar.removeAttribute("data-measure");
   }
 
   function isBusy() {
@@ -119,6 +137,7 @@ if (window.__chatCopyAllLoaded !== VERSION) {
     bar.append(makeButton(BUTTON_ID, runCopy));
     if (adapterForUrl(location.href)?.extractConversation) bar.append(makeButton(DOWNLOAD_ID, runDownload));
     document.documentElement.appendChild(bar);
+    measureFullHeight(bar);
     resizeObserver.observe(bar);
     schedulePlacement();
   }

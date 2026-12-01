@@ -19,6 +19,7 @@ export function choosePlacement(viewport, size, obstacles) {
   return null;
 }
 
+// `data-full-height` lets a card that unfolds downward reserve its unfolded size.
 export function positionButton(button) {
   const selector = 'button, a[href], input, textarea, select, form, [contenteditable="true"], [role="button"], [role="textbox"], [role="menu"], [role="dialog"], [role="toolbar"], p, pre, table, li, h1, h2, h3, h4, blockquote';
   const obstacles = [...document.querySelectorAll(selector)]
@@ -27,7 +28,7 @@ export function positionButton(button) {
     .filter(r => r.width > 0 && r.height > 0);
   const placement = choosePlacement(
     { width: innerWidth, height: innerHeight },
-    { width: button.offsetWidth, height: button.offsetHeight },
+    { width: button.offsetWidth, height: Math.max(button.offsetHeight, Number(button.dataset.fullHeight) || 0) },
     obstacles
   );
   button.style.visibility = placement ? "visible" : "hidden";

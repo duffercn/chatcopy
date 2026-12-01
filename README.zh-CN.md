@@ -10,13 +10,13 @@
 
 **推荐[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/agefjnchhjcoielgfcoafddcfmkgbdgk)**，免费，并且会自动更新。也可以从 [Releases](https://github.com/duffercn/chatcopy/releases/latest) 下载 ZIP，然后按[手动安装（ZIP）](#手动安装zip)操作。
 
-![点击页面上的 Copy chat 按钮](store-assets/0.7.0/screenshot-1-before-copy.png)
+![页面上的 Copy chat 按钮，悬停时展开 Download .md](store-assets/0.8.0/screenshot-1-copy-or-download.png)
 
-*点击 Copy chat（复制当前对话）。*
+*点击 Copy chat（复制当前对话）；鼠标悬停时会展开 Download .md。*
 
-![整段对话都已被复制](store-assets/0.7.0/screenshot-2-after-copy.png)
+![对话已复制并下载](store-assets/0.8.0/screenshot-2-done.png)
 
-*整段对话都已被复制，可以直接粘贴。*
+*整段对话都已被复制，可以直接粘贴；也可以保存为 Markdown 文件。*
 
 ## 支持的网站
 
@@ -34,7 +34,7 @@
 3. 点击页面右侧浮动的 **Copy chat**（复制本对话）按钮，或点击工具栏图标后选择 **Copy current conversation**（复制当前对话），也可以按 `Ctrl+Shift+C`（macOS 上为 `Command+Shift+C`）。
 4. 粘贴到你需要的任何地方。
 
-如果想把对话保存成 Markdown 文件，点击 **Copy chat** 旁边的下载图标，或在工具栏弹窗中选择 **Download as Markdown**（下载为 Markdown）。文件以对话标题命名，开头注明标题、网站、导出时间和原对话链接。下载也可以在 `chrome://extensions/shortcuts` 中自行设置快捷键。
+如果想把对话保存成 Markdown 文件，把鼠标移到 **Copy chat** 上，在下方展开的 **Download .md**（下载 .md）上点击，或在工具栏弹窗中选择 **Download as Markdown**（下载为 Markdown）。文件以对话标题命名，开头注明标题、网站、导出时间和原对话链接。下载也可以在 `chrome://extensions/shortcuts` 中自行设置快捷键。
 
 按钮和提示文字会跟随浏览器界面语言显示，支持英文、简体中文、繁体中文、日语、韩语、西班牙语、法语和德语。
 
@@ -56,7 +56,7 @@
 
 ## 手动安装（ZIP）
 
-1. 从[最新 Release](https://github.com/duffercn/chatcopy/releases/latest) 下载 `chatcopy-0.7.1.zip`。
+1. 从[最新 Release](https://github.com/duffercn/chatcopy/releases/latest) 下载 `chatcopy-0.8.0.zip`。
 2. 解压，得到一个包含 `manifest.json` 的文件夹。
 3. 打开 `chrome://extensions`。
 4. 打开右上角的 **Developer mode**（开发者模式）。

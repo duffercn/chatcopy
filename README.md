@@ -10,13 +10,13 @@ English | [简体中文](README.zh-CN.md)
 
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/agefjnchhjcoielgfcoafddcfmkgbdgk)** — recommended, free, and it updates automatically. Or download the ZIP from [Releases](https://github.com/duffercn/chatcopy/releases/latest) and follow [Manual install (ZIP)](#manual-install-zip).
 
-![Click the Copy chat button on the page](store-assets/0.7.0/screenshot-1-before-copy.png)
+![The Copy chat button, with Download .md unfolded on hover](store-assets/0.8.0/screenshot-1-copy-or-download.png)
 
-*Click Copy chat.*
+*Click Copy chat. Hover over it to reveal Download .md.*
 
-![The whole conversation is copied](store-assets/0.7.0/screenshot-2-after-copy.png)
+![The conversation is copied and downloaded](store-assets/0.8.0/screenshot-2-done.png)
 
-*The whole conversation is copied, ready to paste.*
+*The whole conversation is copied, ready to paste, or saved as a Markdown file.*
 
 ## Supported sites
 
@@ -34,7 +34,7 @@ English | [简体中文](README.zh-CN.md)
 3. Click the floating **Copy chat** button on the right edge of the page, or click the toolbar icon and choose **Copy current conversation**, or press `Ctrl+Shift+C` (`Command+Shift+C` on macOS).
 4. Paste wherever you need the transcript.
 
-To save the conversation as a Markdown file instead, click the download icon next to **Copy chat**, or choose **Download as Markdown** in the toolbar popup. The file is named after the conversation and starts with its title, site, export time and link. A keyboard shortcut for downloading can be set at `chrome://extensions/shortcuts`.
+To save the conversation as a Markdown file instead, hover over **Copy chat** and click **Download .md** when it unfolds below, or choose **Download as Markdown** in the toolbar popup. The file is named after the conversation and starts with its title, site, export time and link. A keyboard shortcut for downloading can be set at `chrome://extensions/shortcuts`.
 
 Buttons and messages follow your browser language: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français and Deutsch.
 
@@ -56,7 +56,7 @@ Your conversation is processed locally in your browser. It is not uploaded to th
 
 ## Manual install (ZIP)
 
-1. Download `chatcopy-0.7.1.zip` from the [latest Release](https://github.com/duffercn/chatcopy/releases/latest).
+1. Download `chatcopy-0.8.0.zip` from the [latest Release](https://github.com/duffercn/chatcopy/releases/latest).
 2. Unzip it. You get a folder with `manifest.json` inside.
 3. Open `chrome://extensions`.
 4. Turn on **Developer mode** (top right).

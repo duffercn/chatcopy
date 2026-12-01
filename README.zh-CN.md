@@ -4,6 +4,8 @@
 
 一键复制整段 AI 聊天对话，角色和格式都完整保留。所有处理都在你的浏览器本地完成。
 
+官网：[springlet.app/chatcopy](https://springlet.app/chatcopy)
+
 [English](README.md) | 简体中文
 
 ## 安装

@@ -1,5 +1,5 @@
 # ChatCopy Privacy Policy
-Updated: December 1, 2026
+Updated: December 2, 2026
 
 ChatCopy helps you copy the current saved conversation from supported AI chat websites so you can paste it elsewhere.
 
@@ -23,4 +23,4 @@ ChatCopy uses the user data it handles only to provide its described conversatio
 ChatCopy is open source. You can review exactly what it does at https://github.com/duffercn/chatcopy.
 
 ### Contact
-For privacy or support questions, contact jeffli.dev@gmail.com.
+For privacy or support questions, contact hello@springlet.app.

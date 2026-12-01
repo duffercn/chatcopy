@@ -4,6 +4,8 @@
 
 Copy a whole AI chat conversation in one click, with roles and formatting kept. Everything is processed locally in your browser.
 
+Website: [springlet.app/chatcopy](https://springlet.app/chatcopy)
+
 English | [简体中文](README.zh-CN.md)
 
 ## Install

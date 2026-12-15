@@ -4,7 +4,7 @@
 
 Copy a whole AI chat conversation in one click, with roles and formatting kept. Everything is processed locally in your browser.
 
-Website: [springlet.app/chatcopy](https://springlet.app/chatcopy)
+Website: [springlet.app/chatcopy](https://springlet.app/chatcopy/)
 
 English | [简体中文](README.zh-CN.md)
 
@@ -54,7 +54,7 @@ Long conversations only load the messages near the screen, so select-all misses 
 
 ## Privacy
 
-Your conversation is processed locally in your browser. It is not uploaded to the developer, there is no analytics, and no history is stored — nothing is kept after the copy. [Privacy policy](privacy-policy.md)
+Your conversation is processed locally in your browser. It is not uploaded to the developer, there is no analytics, and no history is stored — nothing is kept after the copy. [Privacy policy](https://springlet.app/chatcopy/privacy/)
 
 ## Manual install (ZIP)
 

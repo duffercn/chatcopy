@@ -5,7 +5,7 @@ import { adapterForUrl } from "../platforms/registry.js";
 import { positionButton } from "../core/placement.js";
 import { t } from "../core/i18n.js";
 
-const VERSION = "0.8.0";
+const VERSION = "0.8.1";
 const BAR_ID = "cgca-chatcopy-bar";
 const BUTTON_ID = "cgca-copy-current-conversation";
 const DOWNLOAD_ID = "cgca-download-current-conversation";

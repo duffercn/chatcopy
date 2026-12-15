@@ -3,7 +3,7 @@
   "name": "ChatCopy — Copy AI Conversations",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "permissions": [
     "activeTab",
     "clipboardWrite",

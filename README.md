@@ -58,7 +58,7 @@ Your conversation is processed locally in your browser. It is not uploaded to th
 
 ## Manual install (ZIP)
 
-1. Download `chatcopy-0.8.0.zip` from the [latest Release](https://github.com/duffercn/chatcopy/releases/latest).
+1. Download `chatcopy-0.8.1.zip` from the [latest Release](https://github.com/duffercn/chatcopy/releases/latest).
 2. Unzip it. You get a folder with `manifest.json` inside.
 3. Open `chrome://extensions`.
 4. Turn on **Developer mode** (top right).

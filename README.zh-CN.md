@@ -58,7 +58,7 @@
 
 ## 手动安装（ZIP）
 
-1. 从[最新 Release](https://github.com/duffercn/chatcopy/releases/latest) 下载 `chatcopy-0.8.0.zip`。
+1. 从[最新 Release](https://github.com/duffercn/chatcopy/releases/latest) 下载 `chatcopy-0.8.1.zip`。
 2. 解压，得到一个包含 `manifest.json` 的文件夹。
 3. 打开 `chrome://extensions`。
 4. 打开右上角的 **Developer mode**（开发者模式）。

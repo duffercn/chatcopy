@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Copia la conversación actual de los sitios de chat con IA compatibles."
+    "message": "Copia o guarda un chat de IA completo de ChatGPT, Claude, Gemini, DeepSeek o Doubao, con roles y formato. Procesado localmente."
   },
   "actionCopy": {
     "message": "Copiar la conversación actual"

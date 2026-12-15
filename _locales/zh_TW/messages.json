@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "複製支援的 AI 聊天網站上的目前對話。"
+    "message": "一鍵複製或儲存 ChatGPT、Claude、Gemini、DeepSeek、豆包上的整段 AI 對話，保留角色與格式，全部在本機處理。"
   },
   "actionCopy": {
     "message": "複製目前對話"

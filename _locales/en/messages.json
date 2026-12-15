@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Copy the current conversation from supported AI chat sites."
+    "message": "Copy or save a whole AI chat from ChatGPT, Claude, Gemini, DeepSeek or Doubao, with roles and formatting kept. Processed locally."
   },
   "actionCopy": {
     "message": "Copy current conversation"

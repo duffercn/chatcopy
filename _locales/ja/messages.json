@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "対応する AI チャットサイトで現在の会話をコピーします。"
+    "message": "ChatGPT、Claude、Gemini、DeepSeek、Doubao の AI 会話を丸ごとコピー・保存。役割と書式を保ち、すべてローカルで処理します。"
   },
   "actionCopy": {
     "message": "現在の会話をコピー"

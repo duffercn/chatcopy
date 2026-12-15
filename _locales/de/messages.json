@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Kopiert die aktuelle Unterhaltung von unterstützten KI-Chat-Websites."
+    "message": "Ganzen KI-Chat aus ChatGPT, Claude, Gemini, DeepSeek oder Doubao kopieren oder speichern – mit Rollen und Formatierung. Lokal."
   },
   "actionCopy": {
     "message": "Aktuelle Unterhaltung kopieren"

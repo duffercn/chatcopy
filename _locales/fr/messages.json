@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Copiez la conversation en cours depuis les sites de chat IA pris en charge."
+    "message": "Copiez ou enregistrez un chat IA complet de ChatGPT, Claude, Gemini, DeepSeek ou Doubao, rôles et mise en forme inclus. En local."
   },
   "actionCopy": {
     "message": "Copier la conversation en cours"

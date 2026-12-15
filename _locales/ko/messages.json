@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "지원되는 AI 채팅 사이트에서 현재 대화를 복사합니다."
+    "message": "ChatGPT, Claude, Gemini, DeepSeek, Doubao의 AI 대화 전체를 복사하거나 저장합니다. 역할과 서식을 유지하며 로컬에서 처리합니다."
   },
   "actionCopy": {
     "message": "현재 대화 복사"

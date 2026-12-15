@@ -24,9 +24,11 @@ describe("i18n", () => {
     }
   });
 
-  it.each(locales)("%s description names no sites (store keyword rule)", (locale) => {
+  // Chrome Web Store spam FAQ: list at most five supported sites in metadata.
+  it.each(locales)("%s description names at most five sites (store keyword rule)", (locale) => {
     const text = read(locale).extDescription.message;
-    expect(SITES.filter((site) => text.includes(site))).toEqual([]);
+    expect(SITES.filter((site) => text.includes(site)).length).toBeLessThanOrEqual(5);
+    expect(text.length).toBeLessThanOrEqual(132);
   });
 
   it("resolves every manifest message", () => {
